@@ -166,6 +166,7 @@ export default function App() {
       <header className="app__header app__header--compact">
         <h1 className="app__title app__title--compact">Connect Four</h1>
         <p className="app__subtitle">Minimax search with Alpha-Beta pruning as the opponent</p>
+        <span className="mode-badge">{difficulty.label} mode</span>
       </header>
 
       <main className="app__main">

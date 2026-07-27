@@ -256,10 +256,20 @@ export function minimax(board, depth, alpha, beta, maximizingPlayer) {
 // perfect at blocking your threats".
 export function getBestMove(board, options = {}) {
   const { depth = 5, mistakeChance = 0 } = options;
+  const validColumns = getValidColumns(board);
+
+  // Non-negotiable, regardless of difficulty: if any column wins the
+  // game immediately, take it. No mistake-chance roll, no search — a
+  // real game-ending move is never skipped or randomised away.
+  for (const col of validColumns) {
+    const { board: nextBoard, row } = dropPiece(board, col, AI);
+    if (row !== -1 && checkWin(nextBoard, AI).win) {
+      return col;
+    }
+  }
 
   if (mistakeChance > 0 && Math.random() < mistakeChance) {
-    const valid = getValidColumns(board);
-    return valid[Math.floor(Math.random() * valid.length)];
+    return validColumns[Math.floor(Math.random() * validColumns.length)];
   }
 
   const { column } = minimax(board, depth, -Infinity, Infinity, true);
